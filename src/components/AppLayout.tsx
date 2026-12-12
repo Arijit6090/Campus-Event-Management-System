@@ -2,7 +2,14 @@ import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '../auth/useAuth'
 import { Icon } from './Icon'
 
-const studentLinks = [
+type NavigationLink = {
+  to: string;
+  label: string;
+  icon: "home" | "calendar" | "ticket" | "grid";
+  end?: boolean;
+};
+
+const studentLinks: NavigationLink[] = [
   { to: '/', label: 'Overview', icon: 'home' as const, end: true },
   { to: '/events', label: 'Explore events', icon: 'calendar' as const },
   { to: '/registrations', label: 'My registrations', icon: 'ticket' as const },
